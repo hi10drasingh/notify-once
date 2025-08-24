@@ -34,23 +34,20 @@ class AppNotification extends Model
         return $this->hasMany(NotificationRead::class);
     }
 
-    // Scopes
+    /** Active = not expired or no expiry */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where(function ($q) {
-            $q->whereNull('expires_at')
-                ->orWhere('expires_at', '>', now());
-        });
+        return $query->where(fn ($q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now())
+        );
     }
 
+    /** Visible to a specific user (all or targeted to that user) */
     public function scopeForUser(Builder $query, User $user): Builder
     {
-        return $query->where(function ($q) use ($user) {
-            $q->where('destination_type', 'all')
-                ->orWhere(function ($sub) use ($user) {
-                    $sub->where('destination_type', 'user')
-                        ->where('destination_user_id', $user->id);
-                });
-        });
+        return $query->where(fn ($q) => $q->where('destination_type', 'all')
+            ->orWhere(fn ($sub) => $sub->where('destination_type', 'user')
+                ->where('destination_user_id', $user->id)
+            )
+        );
     }
 }

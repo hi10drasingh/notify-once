@@ -23,9 +23,7 @@ class NotificationsController extends Controller
 
         $tab = $request->string('tab')->toString() ?: 'unread'; // unread|all
 
-        $base = AppNotification::query()
-            ->active()
-            ->forUser($user);
+        $base = AppNotification::query()->active()->forUser($user);
 
         // Add read flag via correlated subquery (exists in notification_reads)
         $base->select('*')->selectSub(function ($q) use ($user) {
