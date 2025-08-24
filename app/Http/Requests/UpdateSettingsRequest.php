@@ -16,7 +16,7 @@ class UpdateSettingsRequest extends FormRequest
     {
         return [
             'notifications_enabled' => ['required', 'boolean'],
-            'email' => ['required', 'email', 'unique:users,email,' . auth()->id()],
+            'email' => ['required', 'email', 'unique:users,email,'.auth()->id()],
             'phone' => ['nullable', 'string'],
         ];
     }
