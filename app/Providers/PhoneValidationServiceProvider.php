@@ -11,7 +11,7 @@ class PhoneValidationServiceProvider extends ServiceProvider implements Deferrab
     public function register(): void
     {
         $this->app->singleton(PhoneValidationService::class, function () {
-            return new PhoneValidationService();
+            return new PhoneValidationService;
         });
     }
 

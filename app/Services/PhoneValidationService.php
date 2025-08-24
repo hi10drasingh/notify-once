@@ -23,7 +23,7 @@ class PhoneValidationService
             ->acceptJson()
             ->get($baseUrl, [
                 'api_key' => $key,
-                'phone'   => $rawPhone,
+                'phone' => $rawPhone,
             ]);
 
         if ($response->failed()) {
@@ -34,15 +34,15 @@ class PhoneValidationService
 
         $data = $response->json();
 
-        if (!($data['valid'] ?? false) || ($data['type'] ?? '') !== 'mobile') {
+        if (! ($data['valid'] ?? false) || ($data['type'] ?? '') !== 'mobile') {
             throw ValidationException::withMessages([
                 'phone' => 'The phone number must be a valid mobile number.',
             ]);
         }
 
         return [
-            'raw'   => $rawPhone,
-            'e164'  => $data['format']['international'] ?? null,
+            'raw' => $rawPhone,
+            'e164' => $data['format']['international'] ?? null,
             'country' => $data['country']['code'] ?? null,
             'carrier' => $data['carrier'] ?? null,
         ];
