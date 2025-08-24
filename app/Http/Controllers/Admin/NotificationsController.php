@@ -43,6 +43,7 @@ class NotificationsController extends Controller
     public function show(AppNotification $notification)
     {
         $this->authorize('view', $notification);
+
         return view('admin.notifications.show', compact('notification'));
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\NotificationsController;
+use App\Http\Controllers\Admin\ImpersonationController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +28,10 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::get('/notifications/create', [NotificationsController::class, 'create'])->name('notifications.create');
     Route::post('/notifications', [NotificationsController::class, 'store'])->name('notifications.store');
     Route::get('/notifications/{notification}', [NotificationsController::class, 'show'])->name('notifications.show');
+
+    // Impersonation
+    Route::post('/impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
+    Route::post('/impersonate/stop', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
 });
 
 require __DIR__.'/auth.php';

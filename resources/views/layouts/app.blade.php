@@ -27,6 +27,19 @@
                 </header>
             @endisset
 
+            @if(session()->has('impersonate_id'))
+                <div class="bg-yellow-100 border-b border-yellow-300 text-yellow-900 px-4 py-2 flex items-center justify-between">
+                    <div>
+                        <strong>Impersonating:</strong>
+                        {{ auth()->user()->name }} (ID: {{ auth()->id() }})
+                    </div>
+                    <form action="{{ route('admin.impersonate.stop') }}" method="POST">
+                        @csrf
+                        <button class="px-3 py-1 bg-yellow-600 text-white rounded-md">Stop</button>
+                    </form>
+                </div>
+            @endif
+
             <!-- Page Content -->
             <main>
                 {{ $slot }}

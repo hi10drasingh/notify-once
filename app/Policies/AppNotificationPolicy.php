@@ -13,6 +13,7 @@ class AppNotificationPolicy
         if ($user->isAdmin()) {
             return true;
         }
+
         return null;
     }
 

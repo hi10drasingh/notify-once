@@ -24,6 +24,12 @@
                     <div class="text-right">
                         <div class="text-xs text-gray-500">Unread</div>
                         <div class="text-2xl font-semibold">{{ $u->unread_count }}</div>
+                        <form action="{{ route('admin.impersonate.start', $u) }}" method="POST" class="mt-2">
+                            @csrf
+                            <button class="px-3 py-1 text-sm bg-indigo-600 text-white rounded-md">
+    +                            Impersonate
+    +                        </button>
+                        </form>
                     </div>
                 </div>
             @empty
