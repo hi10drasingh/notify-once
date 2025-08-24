@@ -4,12 +4,13 @@ use App\Http\Controllers\Admin\ImpersonationController;
 use App\Http\Controllers\Admin\NotificationsController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\User\NotificationsController as UserNotificationsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->middleware(['auth'])->name('home');
 
 Route::middleware(['auth'])->name('user.')->group(function () {
-    Route::get('/me/notifications', fn () => view('home'))->name('notifications.index');
+    Route::get('/me/notifications', [UserNotificationsController::class, 'index'])->name('notifications.index');
 });
 
 Route::get('/dashboard', function () {

@@ -17,7 +17,7 @@ class NotificationQueries
     public static function unreadCountForAuth(): int
     {
         $user = Auth::user();
-        if (!$user || !$user->notifications_enabled) {
+        if (! $user || ! $user->notifications_enabled) {
             return 0;
         }
 
