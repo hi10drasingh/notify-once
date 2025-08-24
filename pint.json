@@ -1,0 +1,13 @@
+{
+  "preset": "laravel",
+  "rules": {
+    "strict_param": true,
+    "no_unused_imports": true,
+    "single_quote": true
+  },
+  "exclude": [
+    "bootstrap/cache",
+    "storage",
+    "vendor"
+  ]
+}
