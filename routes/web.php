@@ -5,16 +5,17 @@ use App\Http\Controllers\Admin\NotificationsController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\NotificationsController as UserNotificationsController;
+use App\Http\Controllers\User\SettingsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('home'))->middleware(['auth'])->name('home');
 
 Route::middleware(['auth'])->name('user.')->group(function () {
     Route::get('/me/notifications', [UserNotificationsController::class, 'index'])->name('notifications.index');
+    Route::post('/me/notifications/{notification}/read', [UserNotificationsController::class, 'markRead'])->name('notifications.mark-read');
 
-    Route::post('/me/notifications/{notification}/read',
-        [UserNotificationsController::class, 'markRead']
-    )->name('notifications.mark-read');
+    Route::get('/me/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+    Route::put('/me/settings', [SettingsController::class, 'update'])->name('settings.update');
 });
 
 Route::get('/dashboard', function () {
