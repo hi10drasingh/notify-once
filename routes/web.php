@@ -11,6 +11,10 @@ Route::get('/', fn () => view('home'))->middleware(['auth'])->name('home');
 
 Route::middleware(['auth'])->name('user.')->group(function () {
     Route::get('/me/notifications', [UserNotificationsController::class, 'index'])->name('notifications.index');
+
+    Route::post('/me/notifications/{notification}/read',
+        [UserNotificationsController::class, 'markRead']
+    )->name('notifications.mark-read');
 });
 
 Route::get('/dashboard', function () {

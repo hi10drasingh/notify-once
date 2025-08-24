@@ -42,7 +42,6 @@ class NotificationsController extends Controller
                     ->where('nr.user_id', $user->id);
             });
         }
-        // else: 'all' → no extra filter, still active+forUser
 
         $notifications = $base->latest('id')->paginate(10)->withQueryString();
 
@@ -51,5 +50,23 @@ class NotificationsController extends Controller
             'notifications' => $notifications,
             'disabled' => false,
         ]);
+    }
+
+    public function markRead(Request $request, int $notificationId)
+    {
+        $user = $request->user();
+
+        $notification = \App\Models\AppNotification::query()
+            ->active()
+            ->forUser($user)
+            ->findOrFail($notificationId);
+
+        // Insert if not exists
+        \App\Models\NotificationRead::firstOrCreate(
+            ['user_id' => $user->id, 'app_notification_id' => $notification->id],
+            ['read_at' => now()]
+        );
+
+        return back()->with('status', 'Notification marked as read.');
     }
 }
