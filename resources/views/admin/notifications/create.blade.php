@@ -10,9 +10,9 @@
             <div>
                 <label class="block text-sm font-medium">Type</label>
                 <select name="type" class="mt-1 block w-full rounded-md border-gray-300">
-                    <option value="marketing">marketing</option>
-                    <option value="invoices">invoices</option>
-                    <option value="system">system</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="invoices">Invoices</option>
+                    <option value="system">System</option>
                 </select>
                 @error('type') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>

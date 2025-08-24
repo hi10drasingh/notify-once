@@ -19,7 +19,6 @@
                     class="rounded border-gray-300"
                     @checked(old('notifications_enabled', (int) $user->notifications_enabled)) />
                 <label for="notifications_enabled" class="text-sm">Enable notifications</label>
-                <input type="hidden" name="notifications_enabled" value="0">
             </div>
             @error('notifications_enabled') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
 

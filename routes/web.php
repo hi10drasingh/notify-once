@@ -37,9 +37,10 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::post('/notifications', [NotificationsController::class, 'store'])->name('notifications.store');
     Route::get('/notifications/{notification}', [NotificationsController::class, 'show'])->name('notifications.show');
 
-    // Impersonation
-    Route::post('/impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start');
-    Route::post('/impersonate/stop', [ImpersonationController::class, 'stop'])->name('impersonate.stop');
+    Route::post('/impersonate/{user}', [ImpersonationController::class, 'start'])->name('impersonate.start')->where('user', '[0-9]+');
 });
+
+// Stop impersonation (allowed for any authenticated user that is impersonating)
+Route::middleware(['auth'])->post('/admin/impersonate/stop', [ImpersonationController::class, 'stop'])->name('admin.impersonate.stop');
 
 require __DIR__.'/auth.php';

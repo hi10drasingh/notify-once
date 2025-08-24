@@ -24,7 +24,7 @@ class ImpersonationController extends Controller
             session()->put('impersonator_id', auth()->id());
         }
 
-        return redirect()->route('home')->with('status', "Now impersonating {$user->name}.");
+        return redirect()->route('user.notifications.index')->with('status', "Now impersonating {$user->name}.");
     }
 
     public function stop(): RedirectResponse

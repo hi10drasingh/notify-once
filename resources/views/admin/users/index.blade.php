@@ -27,8 +27,8 @@
                         <form action="{{ route('admin.impersonate.start', $u) }}" method="POST" class="mt-2">
                             @csrf
                             <button class="px-3 py-1 text-sm bg-indigo-600 text-white rounded-md">
-    +                            Impersonate
-    +                        </button>
+                                Impersonate
+                            </button>
                         </form>
                     </div>
                 </div>
