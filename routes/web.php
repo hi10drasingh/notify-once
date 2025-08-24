@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\NotificationsController;
+use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/users', [UsersController::class, 'index'])->name('users.index');
+
     // Notifications
     Route::get('/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/create', [NotificationsController::class, 'create'])->name('notifications.create');
