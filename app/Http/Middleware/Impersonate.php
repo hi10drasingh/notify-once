@@ -17,7 +17,7 @@ class Impersonate
 
             if ($impersonated) {
                 // Preserve the original admin id for later “stop”
-                if (!$request->session()->has('impersonator_id') && auth()->check()) {
+                if (! $request->session()->has('impersonator_id') && auth()->check()) {
                     $request->session()->put('impersonator_id', auth()->id());
                 }
 
