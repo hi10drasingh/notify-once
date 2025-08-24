@@ -12,11 +12,33 @@ class NotificationsController extends Controller
     public function index()
     {
         $this->authorize('viewAny', AppNotification::class);
-        $notifications = AppNotification::query()
-            ->latest('id')
-            ->paginate(15);
 
-        return view('admin.notifications.index', compact('notifications'));
+        $type = request()->string('type')->toString();                // marketing|invoices|system
+        $dest = request()->string('destination')->toString();         // all|user
+        $status = request()->string('status')->toString() ?: 'active'; // active|expired|all
+        $q = request()->string('q')->toString();                      // search in short_text
+
+        $query = AppNotification::query();
+
+        if ($type) {
+            $query->where('type', $type);
+        }
+        if ($dest) {
+            $query->where('destination_type', $dest);
+        }
+        if ($q) {
+            $query->where('short_text', 'like', "%{$q}%");
+        }
+
+        if ($status === 'active') {
+            $query->where(fn ($w) => $w->whereNull('expires_at')->orWhere('expires_at', '>', now()));
+        } elseif ($status === 'expired') {
+            $query->whereNotNull('expires_at')->where('expires_at', '<=', now());
+        }
+
+        $notifications = $query->latest('id')->paginate(15)->withQueryString();
+
+        return view('admin.notifications.index', compact('notifications', 'type', 'dest', 'status', 'q'));
     }
 
     public function create()
