@@ -11,6 +11,7 @@ class UsersController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('admin');
         $q = $request->string('q')->toString();
 
         $users = User::query()

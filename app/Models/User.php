@@ -51,4 +51,12 @@ class User extends Authenticatable
             'notifications_enabled' => 'boolean',
         ];
     }
+
+    /**
+     * Check if user is admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->email === 'admin@example.com';
+    }
 }

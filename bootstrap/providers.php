@@ -2,6 +2,6 @@
 
 return [
     App\Providers\AppServiceProvider::class,
-    App\Providers\MessageBirdServiceProvider::class,
+    App\Providers\AuthServiceProvider::class,
     App\Providers\PhoneValidationServiceProvider::class,
 ];

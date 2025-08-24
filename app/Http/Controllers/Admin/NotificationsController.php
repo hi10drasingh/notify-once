@@ -11,6 +11,7 @@ class NotificationsController extends Controller
 {
     public function index()
     {
+        $this->authorize('viewAny', AppNotification::class);
         $notifications = AppNotification::query()
             ->latest('id')
             ->paginate(15);
@@ -20,6 +21,7 @@ class NotificationsController extends Controller
 
     public function create()
     {
+        $this->authorize('create', AppNotification::class);
         $users = User::orderBy('name')->select('id', 'name', 'email')->limit(200)->get(); // simple picker
 
         return view('admin.notifications.create', compact('users'));
@@ -27,6 +29,7 @@ class NotificationsController extends Controller
 
     public function store(StoreNotificationRequest $request)
     {
+        $this->authorize('create', AppNotification::class);
         $notification = AppNotification::create([
             ...$request->validated(),
             'created_by' => auth()->id(),
@@ -39,6 +42,7 @@ class NotificationsController extends Controller
 
     public function show(AppNotification $notification)
     {
+        $this->authorize('view', $notification);
         return view('admin.notifications.show', compact('notification'));
     }
 }
