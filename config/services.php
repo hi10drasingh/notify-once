@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'abstract' => [
+        'key' => env('ABSTRACT_API_KEY'),
+        'base_url' => env('ABSTRACT_BASE_URL', 'https://phonevalidation.abstractapi.com/v1'),
+        'timeout' => env('ABSTRACT_TIMEOUT', 8),
+    ]
 ];
